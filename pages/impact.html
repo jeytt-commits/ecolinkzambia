@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impact Dashboard | EcoLink Zambia</title>
+  <meta name="description" content="EcoLink Zambia impact dashboard: environmental indicators, an interactive province map, progress towards targets and the Green Champions leaderboard.">
+  <meta name="theme-color" content="#1b4332">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EcoLink Zambia">
+  <meta property="og:title" content="Impact Dashboard | EcoLink Zambia">
+  <meta property="og:description" content="Track environmental indicators across Zambia's provinces.">
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/dashboard.js" defer></script>
+  <script src="../js/province-chart.js" defer></script>
+  <script src="../js/zambia-geo.js" defer></script>
+  <script src="../js/zambia-map.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><img src="../images/logo.svg" class="logo-icon" alt="" width="34" height="34"> EcoLink <span class="zambia">Zambia</span></a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="report.html">Report</a>
+        <a href="impact.html" class="active" aria-current="page">Impact</a>
+        <a href="carbon.html">Carbon</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">&rsaquo;</span><span aria-current="page">Impact Dashboard</span></nav>
+      <h1><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Environmental Impact Dashboard</h1>
+      <p><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Figures start at 0 and will be updated by the EcoLink admin</p>
+    </section>
+
+    <div class="dashboard-container">
+      <h2 class="visually-hidden">Key indicators</h2>
+      <div class="dashboard-grid">
+        <div class="kpi-card"><p class="stat-value counter" data-total="people" data-target="0">0</p><p class="stat-label">People Engaged</p></div>
+        <div class="kpi-card"><p class="stat-value counter" data-total="waste" data-target="0">0</p><p class="stat-label">Waste Targeted (kg)</p></div>
+        <div class="kpi-card"><p class="stat-value counter" data-total="trees" data-target="0">0</p><p class="stat-label">Trees Targeted</p></div>
+        <div class="kpi-card"><p class="stat-value counter" id="kpiReports" data-target="0">0</p><p class="stat-label">Reports</p></div>
+        <div class="kpi-card"><p class="stat-value counter" data-total="activities" data-target="0">0</p><p class="stat-label">Activities</p></div>
+      </div>
+
+      <!-- ============ INTERACTIVE ZAMBIA MAP ============ -->
+      <section class="ehi zmap" id="zambiaMap" aria-labelledby="zmapTitle">
+        <div class="ehi-head">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-map" aria-hidden="true"></i> Interactive map</span>
+            <h2 id="zmapTitle">Zambia at a Glance</h2>
+            <p class="text-muted">Hover over or tap a province to see its figures. The colours show where activity is highest.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Colour the map by">
+            <button type="button" data-metric="score" aria-pressed="true"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Health</button>
+            <button type="button" data-metric="reports" aria-pressed="false"><i class="fa-solid fa-flag" aria-hidden="true"></i> Reports</button>
+            <button type="button" data-metric="cleanups" aria-pressed="false"><i class="fa-solid fa-broom" aria-hidden="true"></i> Clean-ups</button>
+            <button type="button" data-metric="trees" aria-pressed="false"><i class="fa-solid fa-tree" aria-hidden="true"></i> Trees</button>
+          </div>
+        </div>
+
+        <div class="zmap-body">
+          <div class="zmap-card">
+            <svg class="zmap-svg" id="zmapSvg" role="group" aria-label="Map of Zambia's 10 provinces. Use Tab to move between provinces."></svg>
+            <div class="zmap-legend" id="zmapLegend" aria-hidden="true"></div>
+            <label class="zmap-pick"><span><i class="fa-solid fa-list" aria-hidden="true"></i> Or choose a province</span>
+              <select id="zmapPick"><option value="">Select a province</option></select>
+            </label>
+          </div>
+          <aside class="zmap-panel" id="zmapPanel" aria-live="polite"></aside>
+        </div>
+        <p class="ehi-method"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Simplified map: borders are approximate. Figures are added by the EcoLink admin.</p>
+      </section>
+
+      <!-- ============ PROVINCIAL ENVIRONMENTAL HEALTH INDEX ============ -->
+      <section class="ehi" id="provinceHealth" aria-labelledby="ehiTitle">
+        <div class="ehi-head">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Provincial ranking</span>
+            <h2 id="ehiTitle">Environmental Health Index by Province</h2>
+            <p class="text-muted">Which provinces practise the best environmental health, and which have the fewest problem reports?</p>
+          </div>
+          <div class="seg" role="group" aria-label="Rank provinces by">
+            <button type="button" data-view="score" aria-pressed="true"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Health score</button>
+            <button type="button" data-view="reports" aria-pressed="false"><i class="fa-solid fa-flag" aria-hidden="true"></i> Fewest reports</button>
+          </div>
+        </div>
+
+        <!-- Top 3 podium -->
+        <div class="podium" id="podium" aria-live="polite"></div>
+
+        <div class="ehi-body">
+          <div class="ehi-chart-card">
+            <div class="ehi-chart-title">
+              <h3 id="ehiChartTitle">All provinces ranked by health score</h3>
+              <span class="chip" id="ehiUnit">Score out of 100</span>
+            </div>
+            <div class="ehi-chart-wrap">
+              <ol class="ehi-chart" id="ehiChart" aria-labelledby="ehiChartTitle">
+                <noscript><li>Turn on JavaScript to see the province ranking.</li></noscript>
+              </ol>
+              <div class="ehi-axis" id="ehiAxis" aria-hidden="true"></div>
+              <div class="ehi-tip" id="ehiTip" role="tooltip" hidden></div>
+            </div>
+            <p class="ehi-hint"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Hover over or tab to a province to see its breakdown.</p>
+          </div>
+
+          <aside class="ehi-insights" id="ehiInsights" aria-label="Key findings"></aside>
+        </div>
+
+        <details class="ehi-table">
+          <summary><i class="fa-solid fa-table" aria-hidden="true"></i> View the data as a table</summary>
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">Environmental health data for each province</caption>
+              <thead>
+                <tr><th scope="col">Rank</th><th scope="col">Province</th><th scope="col">Health score</th><th scope="col">Recycling</th><th scope="col">Clean-ups</th><th scope="col">Trees planted</th><th scope="col">Reports</th></tr>
+              </thead>
+              <tbody id="ehiTableBody"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <p class="ehi-method"><i class="fa-solid fa-calculator" aria-hidden="true"></i>
+          <strong>How the score works:</strong> recycling rate (35%) + clean-up events (25%) + trees planted (20%) + few problem reports (20%),
+          each compared with the best province. Figures start at 0 until the admin adds them; your own reports are included in the report counts.</p>
+      </section>
+
+      <h2 class="section-title">Progress Towards Targets</h2>
+      <div class="card reveal">
+        <h3>Waste Reduction</h3>
+        <div class="bar-labels"><span>Progress</span><span>0%</span></div>
+        <div class="progress-bar" role="progressbar" aria-label="Waste reduction progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" data-fill="0"></div></div>
+
+        <h3 class="mt-2">Tree Planting</h3>
+        <div class="bar-labels"><span>Progress</span><span>0%</span></div>
+        <div class="progress-bar" role="progressbar" aria-label="Tree planting progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" data-fill="0"></div></div>
+
+        <h3 class="mt-2">Community Participation</h3>
+        <div class="bar-labels"><span>Progress</span><span>0%</span></div>
+        <div class="progress-bar" role="progressbar" aria-label="Community participation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" data-fill="0"></div></div>
+      </div>
+
+      <h2 class="section-title"><span aria-hidden="true">🏆</span> Green Champions</h2>
+      <div class="champion-grid">
+        <div class="champion-card"><div class="medal" aria-hidden="true">🥇</div><strong>Green Warriors</strong><div class="points">95 pts</div></div>
+        <div class="champion-card"><div class="medal" aria-hidden="true">🥈</div><strong>Eco Youth</strong><div class="points">87 pts</div></div>
+        <div class="champion-card"><div class="medal" aria-hidden="true">🥉</div><strong>Campus Green Club</strong><div class="points">79 pts</div></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading"><i class="fa-solid fa-leaf" aria-hidden="true"></i> EcoLink Zambia</p>
+        <p>Environmental Action, Community Impact &amp; Sustainability Platform.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="impact.html">Impact Dashboard</a>
+        <a href="carbon.html">Carbon Calculator</a>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <a href="../index.html#daily">Daily Tip</a>
+        <a href="../index.html#opportunities">Green Opportunities</a>
+      </div>
+      <div>
+        <p class="footer-heading">Get Involved</p>
+        <a href="report.html">Report a Problem</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© <span id="year">2026</span> EcoLink Zambia — by Jetty Kalala</p>
+  </footer>
+</body>
+</html>

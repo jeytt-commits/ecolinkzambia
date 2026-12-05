@@ -1,0 +1,61 @@
+/* Responsive stylesheet for common smartphone dimensions.
+   Mobile navigation (hamburger menu) lives in style.css at max-width: 768px;
+   its links keep a comfortable tap size on every phone, so they are not shrunk here.
+   Page-specific phone fixes are at the end of home.css, tools.css, dashboard.css and admin.css.
+   Breakpoints below are ordered widest -> narrowest so smaller screens' rules win. */
+
+/* --------------------------------------------------- */
+/* Large phones - 390 x 844 (iPhone 12/13/14, larger Android) */
+/* --------------------------------------------------- */
+@media (max-width: 390px) {
+  .hero {
+    padding: 4rem 1.4rem;
+  }
+  .hero h1 { font-size: 2.2rem; }
+  .tagline { font-size: 1.1rem; }
+  .hero-text { font-size: 1rem; }
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------- */
+/* Medium phones - 360 x 740 (most modern Android phones) */
+/* --------------------------------------------------- */
+@media (max-width: 360px) {
+  .hero {
+    padding: 3.5rem 1.2rem;
+  }
+  .hero h1 { font-size: 2rem; }
+  .tagline { font-size: 1.05rem; }
+  .hero-text { font-size: 0.95rem; }
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+/* --------------------------------------------------- */
+/* Small phones - 320 x 568 (iPhone SE, older Android) */
+/* --------------------------------------------------- */
+@media (max-width: 320px) {
+  .hero {
+    padding: 3rem 1rem;
+  }
+  .hero h1 { font-size: 1.8rem; }
+  .tagline { font-size: 1rem; }
+  .hero-text { font-size: 0.9rem; }
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .features-grid {
+    gap: 0.8rem;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "EcoLink Zambia",
+  "short_name": "EcoLink",
+  "description": "Environmental action platform: report problems and calculate your carbon footprint.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f9f4",
+  "theme_color": "#1b4332",
+  "lang": "en",
+  "icons": [
+    { "src": "images/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "images/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Report a problem", "url": "./pages/report.html" },
+    { "name": "Carbon calculator", "url": "./pages/carbon.html" }
+  ]
+}

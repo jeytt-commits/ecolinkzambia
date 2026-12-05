@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | EcoLink Zambia</title>
+  <meta name="description" content="Get in touch with EcoLink Zambia about environmental action, partnerships or volunteering.">
+  <meta name="theme-color" content="#1b4332">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EcoLink Zambia">
+  <meta property="og:title" content="Contact | EcoLink Zambia">
+  <meta property="og:description" content="Interested in environmental action? Get involved with EcoLink Zambia.">
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><img src="../images/logo.svg" class="logo-icon" alt="" width="34" height="34"> EcoLink <span class="zambia">Zambia</span></a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="report.html">Report</a>
+        <a href="impact.html">Impact</a>
+        <a href="carbon.html">Carbon</a>
+        <a href="contact.html" class="active" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">&rsaquo;</span><span aria-current="page">Contact</span></nav>
+      <h1><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</h1>
+      <p>Interested in environmental action? Get involved.</p>
+    </section>
+
+    <div class="page-content">
+      <div class="card reveal">
+        <p class="notice">This is a prototype: the form checks your details but messages are not sent or stored yet.</p>
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="cname">Full Name *</label>
+            <input type="text" id="cname" name="cname" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="cemail">Email *</label>
+            <input type="email" id="cemail" name="cemail" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="csubject">Subject *</label>
+            <input type="text" id="csubject" name="csubject" required>
+          </div>
+          <div class="form-group">
+            <label for="cmessage">Message *</label>
+            <textarea id="cmessage" name="cmessage" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-green">Send Message</button>
+          <div class="alert" id="contactAlert" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading"><i class="fa-solid fa-leaf" aria-hidden="true"></i> EcoLink Zambia</p>
+        <p>Environmental Action, Community Impact &amp; Sustainability Platform.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="impact.html">Impact Dashboard</a>
+        <a href="carbon.html">Carbon Calculator</a>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <a href="../index.html#daily">Daily Tip</a>
+        <a href="../index.html#opportunities">Green Opportunities</a>
+      </div>
+      <div>
+        <p class="footer-heading">Get Involved</p>
+        <a href="report.html">Report a Problem</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© <span id="year">2026</span> EcoLink Zambia — by Jetty Kalala</p>
+  </footer>
+</body>
+</html>

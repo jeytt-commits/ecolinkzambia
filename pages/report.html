@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Problem | EcoLink Zambia</title>
+  <meta name="description" content="Report an environmental problem in your community: illegal dumping, plastic pollution, blocked drainage, water or air pollution, deforestation and more.">
+  <meta name="theme-color" content="#1b4332">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EcoLink Zambia">
+  <meta property="og:title" content="Report an Environmental Problem | EcoLink Zambia">
+  <meta property="og:description" content="Help your community by reporting environmental issues.">
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../vendor/leaflet/leaflet.js" defer></script>
+  <script src="../js/zambia-geo.js" defer></script>
+  <script src="../js/eco-leaflet.js" defer></script>
+  <script src="../js/report.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><img src="../images/logo.svg" class="logo-icon" alt="" width="34" height="34"> EcoLink <span class="zambia">Zambia</span></a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="report.html" class="active" aria-current="page">Report</a>
+        <a href="impact.html">Impact</a>
+        <a href="carbon.html">Carbon</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header report-hero">
+      <div class="rh-grid">
+        <div class="rh-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">&rsaquo;</span><span aria-current="page">Report a Problem</span></nav>
+          <span class="rh-badge"><span class="rh-pulse" aria-hidden="true"></span> Community reporting</span>
+          <h1>See a problem? <span class="hl">Report it.</span></h1>
+          <p>Illegal dumping, blocked drains, polluted water, cut forests: tell us what you saw and help your community act on it.</p>
+          <div class="rh-actions">
+            <a href="#reportForm" class="btn btn-light"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Start a report</a>
+            <a href="#myReportsTitle" class="btn btn-ghost"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> My reports</a>
+          </div>
+          <ul class="rh-trust">
+            <li><i class="fa-solid fa-user-secret" aria-hidden="true"></i> Anonymous</li>
+            <li><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Works on any phone</li>
+            <li><i class="fa-solid fa-star" aria-hidden="true"></i> Earn 10 points</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-content">
+      <div class="report-layout">
+        <div class="rf-card">
+          <div class="rf-head">
+            <div>
+              <h2><i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i> New report</h2>
+              <p>Tell us what you saw. Fields marked <span class="req">*</span> are required.</p>
+            </div>
+            <span class="rf-chip"><i class="fa-regular fa-clock" aria-hidden="true"></i> About 2 minutes</span>
+          </div>
+
+          <p class="rf-privacy">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span><strong>Your privacy:</strong> only the EcoLink admin can see your report and photo.
+            Please don't include names or phone numbers.</span>
+          </p>
+
+          <!-- progress tracker (updated by report.js) -->
+          <div class="rf-progress" id="rfProgress">
+            <div class="rf-progress-top"><span id="rfProgressText">0 of 4 steps complete</span><span id="rfProgressPct">0%</span></div>
+            <div class="rf-progress-track"><span class="rf-progress-fill" id="rfProgressFill"></span></div>
+            <ol class="rf-progress-steps">
+              <li data-step="1"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Problem</li>
+              <li data-step="2"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Location</li>
+              <li data-step="3"><i class="fa-solid fa-align-left" aria-hidden="true"></i> Details</li>
+              <li data-step="4"><i class="fa-solid fa-camera" aria-hidden="true"></i> Photo</li>
+            </ol>
+          </div>
+
+          <form id="reportForm" novalidate>
+            <!-- STEP 1 -->
+            <fieldset class="rf-step">
+              <legend><span class="rf-num" aria-hidden="true">1</span> What is the problem?</legend>
+              <span class="label" id="categoryLabel"><i class="fa-solid fa-tags" aria-hidden="true"></i> Category <span class="req">*</span></span>
+              <div class="cat-grid" role="radiogroup" aria-labelledby="categoryLabel">
+                <label class="cat-opt"><input type="radio" name="category" value="Illegal Dumping" required><span><i class="fa-solid fa-dumpster" aria-hidden="true"></i>Illegal dumping</span></label>
+                <label class="cat-opt"><input type="radio" name="category" value="Plastic Pollution"><span><i class="fa-solid fa-bottle-water" aria-hidden="true"></i>Plastic pollution</span></label>
+                <label class="cat-opt"><input type="radio" name="category" value="Blocked Drainage"><span><i class="fa-solid fa-water" aria-hidden="true"></i>Blocked drainage</span></label>
+                <label class="cat-opt"><input type="radio" name="category" value="Water Pollution"><span><i class="fa-solid fa-droplet" aria-hidden="true"></i>Water pollution</span></label>
+                <label class="cat-opt"><input type="radio" name="category" value="Deforestation"><span><i class="fa-solid fa-tree" aria-hidden="true"></i>Deforestation</span></label>
+                <label class="cat-opt"><input type="radio" name="category" value="Air Pollution"><span><i class="fa-solid fa-smog" aria-hidden="true"></i>Air pollution</span></label>
+                <label class="cat-opt"><input type="radio" name="category" value="Land Degradation"><span><i class="fa-solid fa-mountain" aria-hidden="true"></i>Land degradation</span></label>
+                <label class="cat-opt"><input type="radio" name="category" value="Other"><span><i class="fa-solid fa-ellipsis" aria-hidden="true"></i>Other</span></label>
+              </div>
+
+              <span class="label" id="severityLabel"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> How serious is it? <span class="req">*</span></span>
+              <div class="severity-picker" role="radiogroup" aria-labelledby="severityLabel">
+                <label class="sev-opt sev-low"><input type="radio" name="severity" value="Low" required><span><b><i class="sev-dot" aria-hidden="true"></i>Low</b><small>Minor, not urgent</small></span></label>
+                <label class="sev-opt sev-medium"><input type="radio" name="severity" value="Medium"><span><b><i class="sev-dot" aria-hidden="true"></i>Medium</b><small>Growing problem</small></span></label>
+                <label class="sev-opt sev-high"><input type="radio" name="severity" value="High"><span><b><i class="sev-dot" aria-hidden="true"></i>High</b><small>Risk to health or water</small></span></label>
+              </div>
+            </fieldset>
+
+            <!-- STEP 2 -->
+            <fieldset class="rf-step">
+              <legend><span class="rf-num" aria-hidden="true">2</span> Where and when?</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="province"><i class="fa-solid fa-map" aria-hidden="true"></i> Province <span class="req">*</span></label>
+                <select name="province" id="province" required>
+                  <option value="">-- Select a province --</option>
+                  <option>Central</option>
+                  <option>Copperbelt</option>
+                  <option>Eastern</option>
+                  <option>Luapula</option>
+                  <option>Lusaka</option>
+                  <option>Muchinga</option>
+                  <option>Northern</option>
+                  <option>North-Western</option>
+                  <option>Southern</option>
+                  <option>Western</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="date"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Date seen <span class="req">*</span></label>
+                <input type="date" name="date" id="date" required>
+              </div>
+              <div class="form-group span-2">
+                <label for="location"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> Town, area or landmark <span class="req">*</span></label>
+                <div class="input-with-btn">
+                  <div class="input-icon">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <input type="text" name="location" id="location" placeholder="e.g. Kanyama market" maxlength="120" required>
+                  </div>
+                  <button type="button" class="btn btn-outline-green btn-sm" id="useLocation"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Use my location</button>
+                </div>
+              </div>
+              <div class="form-group span-2">
+                <span class="label" id="pinLabel"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Pin it on the map <span class="rf-opt">(optional)</span></span>
+                <div class="rf-map-wrap">
+                  <div class="rf-map" id="rfMap" role="region" aria-labelledby="pinLabel"></div>
+                  <p class="map-offline" id="rfMapOffline" hidden><i class="fa-solid fa-wifi" aria-hidden="true"></i> The map needs an internet connection. You can still send your report.</p>
+                </div>
+                <div class="rf-map-bar">
+                  <p class="rf-map-status" id="rfMapStatus" aria-live="polite"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Tap the map where the problem is. You can drag the pin to move it.</p>
+                  <button type="button" class="btn-link" id="clearPin" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i> Remove pin</button>
+                </div>
+              </div>
+            </div>
+            </fieldset>
+
+            <!-- STEP 3 -->
+            <fieldset class="rf-step">
+              <legend><span class="rf-num" aria-hidden="true">3</span> Describe it</legend>
+              <div class="form-group">
+                <label for="description"><i class="fa-solid fa-pen" aria-hidden="true"></i> Description <span class="req">*</span></label>
+                <textarea name="description" id="description" rows="5" placeholder="What did you see? How big is the problem? Is it getting worse?" maxlength="1000" required aria-describedby="descCount"></textarea>
+                <div class="field-hint"><span>Be specific: it helps others take action.</span><span id="descCount">0 / 1000</span></div>
+              </div>
+            </fieldset>
+
+            <!-- STEP 4 -->
+            <fieldset class="rf-step">
+              <legend><span class="rf-num" aria-hidden="true">4</span> Add a photo <span class="rf-optional">Optional</span></legend>
+              <span class="label visually-hidden" id="photoLabel">Photo (optional)</span>
+              <label class="dropzone" id="dropzone" for="image">
+                <input type="file" name="image" id="image" accept="image/*" aria-labelledby="photoLabel">
+                <span class="dz-empty">
+                  <span class="dz-icon" aria-hidden="true"><i class="fa-solid fa-camera"></i></span>
+                  <span class="dz-text"><strong>Click to upload a photo</strong> or drag it here <small>JPG or PNG, up to 10 MB</small></span>
+                </span>
+                <span class="dz-preview" hidden><img id="photoPreview" alt="Preview of the selected photo"><button type="button" class="dz-remove" id="removePhoto" aria-label="Remove photo"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>
+              </label>
+            </fieldset>
+
+            <div class="rf-submit">
+              <p><i class="fa-solid fa-lock" aria-hidden="true"></i> Only the admin can see your report</p>
+              <button type="submit" class="btn btn-green"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit report</button>
+            </div>
+            <div class="alert" id="reportAlert" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="report-side">
+          <div class="panel side-stats" id="reportStats">
+            <h2 class="side-title"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Your activity</h2>
+            <div class="stats-mini">
+              <div><i class="fa-solid fa-file-lines stat-ico" aria-hidden="true"></i><strong data-stat="total">0</strong><span>Reports</span></div>
+              <div><i class="fa-solid fa-circle-exclamation stat-ico stat-ico-high" aria-hidden="true"></i><strong data-stat="high">0</strong><span>High severity</span></div>
+              <div><i class="fa-solid fa-star stat-ico stat-ico-pts" aria-hidden="true"></i><strong data-stat="points">0</strong><span>Points</span></div>
+            </div>
+          </div>
+
+          <div class="panel preview-panel">
+            <h2 class="side-title"><i class="fa-solid fa-eye" aria-hidden="true"></i> Live preview</h2>
+            <article class="pv-card" id="pvCard" data-sev="">
+              <div class="pv-photo" id="pvPhoto"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
+              <div class="pv-body">
+                <div class="pv-top">
+                  <span class="pv-ico" id="pvIco" aria-hidden="true"><i class="fa-solid fa-flag"></i></span>
+                  <strong id="pvCat">Choose a category</strong>
+                  <span class="pv-sev" id="pvSev" hidden></span>
+                </div>
+                <p class="pv-desc" id="pvDesc">Your description will appear here as you type.</p>
+                <p class="pv-meta">
+                  <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="pvLoc">Location</span></span>
+                  <span><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <span id="pvDate">Date</span></span>
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel">
+            <h2 class="side-title"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Tips for a useful report</h2>
+            <ul class="tip-list">
+              <li><span class="tip-ico" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span><span>Give a clear location: a landmark, road name or market.</span></li>
+              <li><span class="tip-ico" aria-hidden="true"><i class="fa-solid fa-camera"></i></span><span>A photo helps people understand the problem quickly.</span></li>
+              <li><span class="tip-ico" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span><span>Choose <strong>High</strong> if people's health or water is at risk.</span></li>
+            </ul>
+            <p class="side-safety"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <span><strong>Stay safe:</strong> never touch hazardous waste. In an emergency, contact your local council or the authorities directly.</span></p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="my-reports" aria-labelledby="myReportsTitle">
+        <div class="my-reports-head">
+          <div>
+            <h2 id="myReportsTitle"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Your submitted reports</h2>
+            <p class="text-muted">Search, filter or export the reports saved on this device.</p>
+          </div>
+          <span class="rf-chip" id="reportCount">0 reports</span>
+        </div>
+        <div class="toolbar" id="reportToolbar">
+          <div class="grow input-icon">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <label for="reportSearch" class="visually-hidden">Search your reports</label>
+            <input type="search" id="reportSearch" placeholder="Search by category, place or description">
+          </div>
+          <label for="reportFilter" class="visually-hidden">Filter by severity</label>
+          <select id="reportFilter">
+            <option value="">All severities</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+          <button type="button" class="btn btn-outline-green btn-sm" id="exportCsv"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Export CSV</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="clearReports"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Clear all</button>
+        </div>
+        <div id="reportList" aria-live="polite"></div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="rf-faq" aria-labelledby="faqTitle">
+        <div class="rf-faq-head">
+          <span class="rf-chip"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Questions</span>
+          <h2 id="faqTitle"><i class="fa-solid fa-comments" aria-hidden="true"></i> Reporting FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary><span><i class="fa-solid fa-eye" aria-hidden="true"></i> Who can see my report?</span></summary>
+            <p>Only the EcoLink admin can see your report. It is not shown to the public or to other users.</p>
+          </details>
+          <details>
+            <summary><span><i class="fa-solid fa-user-secret" aria-hidden="true"></i> Do I have to give my name?</span></summary>
+            <p>No. Reports are anonymous. Please don't put names or phone numbers in the description.</p>
+          </details>
+          <details>
+            <summary><span><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Which severity should I choose?</span></summary>
+            <p>Choose <strong>High</strong> if people's health, drinking water or safety is at risk. Choose <strong>Medium</strong> for a problem that is growing, and <strong>Low</strong> for something minor.</p>
+          </details>
+          <details>
+            <summary><span><i class="fa-solid fa-truck-medical" aria-hidden="true"></i> What if it is an emergency?</span></summary>
+            <p>Do not wait for a report. Contact your local council, the police or emergency services directly, and keep away from any hazardous waste.</p>
+          </details>
+          <details>
+            <summary><span><i class="fa-solid fa-download" aria-hidden="true"></i> Can I delete or download my reports?</span></summary>
+            <p>Yes. Use the bin icon on a report to delete it, <em>Clear all</em> to remove everything, or <em>Export CSV</em> to download your reports as a spreadsheet.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- success dialog (shown after a report is submitted) -->
+      <div class="rf-modal" id="rfModal" role="dialog" aria-modal="true" aria-labelledby="rfModalTitle" hidden>
+        <div class="rf-modal-box">
+          <span class="rf-modal-ico" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+          <h2 id="rfModalTitle">Report submitted</h2>
+          <p>Thank you for helping your community. You earned <strong>10 points</strong>.</p>
+          <dl class="rf-modal-ref">
+            <div><dt>Reference</dt><dd id="rfRef">ECO-000000</dd></div>
+            <div><dt>Category</dt><dd id="rfRefCat">-</dd></div>
+            <div><dt>Province</dt><dd id="rfRefProv">-</dd></div>
+          </dl>
+          <div class="rf-modal-actions">
+            <button type="button" class="btn btn-outline-green" id="rfModalView"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> View my reports</button>
+            <button type="button" class="btn btn-green" id="rfModalNew"><i class="fa-solid fa-plus" aria-hidden="true"></i> New report</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading"><i class="fa-solid fa-leaf" aria-hidden="true"></i> EcoLink Zambia</p>
+        <p>Environmental Action, Community Impact &amp; Sustainability Platform.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="impact.html">Impact Dashboard</a>
+        <a href="carbon.html">Carbon Calculator</a>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <a href="../index.html#daily">Daily Tip</a>
+        <a href="../index.html#opportunities">Green Opportunities</a>
+      </div>
+      <div>
+        <p class="footer-heading">Get Involved</p>
+        <a href="report.html">Report a Problem</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© <span id="year">2026</span> EcoLink Zambia — by Jetty Kalala</p>
+  </footer>
+</body>
+</html>

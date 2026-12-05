@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon Footprint Calculator | EcoLink Zambia</title>
+  <meta name="description" content="Answer 5 quick questions to estimate your yearly carbon footprint and get simple tips to lower it.">
+  <meta name="theme-color" content="#1b4332">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EcoLink Zambia">
+  <meta property="og:title" content="Carbon Footprint Calculator | EcoLink Zambia">
+  <meta property="og:description" content="How big is your carbon footprint? Find out in one minute and get tips to shrink it.">
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/carbon.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><img src="../images/logo.svg" class="logo-icon" alt="" width="34" height="34"> EcoLink <span class="zambia">Zambia</span></a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="report.html">Report</a>
+        <a href="impact.html">Impact</a>
+        <a href="carbon.html" class="active" aria-current="page">Carbon</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">&rsaquo;</span><span aria-current="page">Carbon Calculator</span></nav>
+      <h1><i class="fa-solid fa-temperature-half" aria-hidden="true"></i> Carbon Footprint Calculator</h1>
+      <p>Answer 5 quick questions to see how much pollution your everyday life creates.</p>
+    </section>
+
+    <div class="page-content">
+      <div class="calc-layout">
+        <!-- ============ QUESTIONS ============ -->
+        <form id="carbonForm" class="calc-form calc-simple" novalidate>
+          <div class="calc-group">
+            <div class="q">
+              <label for="people"><span class="q-num">1</span> How many people live in your home?</label>
+              <div class="cf-field">
+                <i class="fa-solid fa-users cf-field-ico" aria-hidden="true"></i>
+                <select id="people" name="people" class="cf-select" required>
+                  <option value="" selected disabled>Select family members</option>
+                  <option value="1">1 person (just me)</option>
+                  <option value="2">2 people</option>
+                  <option value="3">3 people</option>
+                  <option value="4">4 people</option>
+                  <option value="5">5 people</option>
+                  <option value="6">6 people</option>
+                  <option value="7">7 people</option>
+                  <option value="8">8 people</option>
+                  <option value="9">9 people</option>
+                  <option value="10">10 people</option>
+                  <option value="11">11 people</option>
+                  <option value="12">12 people</option>
+                  <option value="13">13 people</option>
+                  <option value="14">14 people</option>
+                  <option value="15">15 or more people</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="q">
+              <label for="electricity"><span class="q-num">2</span> How many ZESCO units does your home use a month?</label>
+              <div class="cf-field cf-field-units">
+                <i class="fa-solid fa-bolt cf-field-ico" aria-hidden="true"></i>
+                <input type="number" id="electricity" name="electricity" class="cf-input" min="0" max="5000" step="1" inputmode="numeric" placeholder="e.g. 200" required aria-describedby="unitsHint">
+                <span class="cf-suffix">units / month</span>
+              </div>
+              <p class="cf-hint" id="unitsHint">Add up the units on your ZESCO token receipts for one month. Enter 0 if you have no electricity.</p>
+            </div>
+
+            <div class="q">
+              <span class="label" id="cookLabel"><span class="q-num">3</span> What do you mostly cook with?</span>
+              <div class="cf-choice cf-choice-4" role="radiogroup" aria-labelledby="cookLabel">
+                <label><input type="radio" name="cooking" value="charcoal" required><span><i class="fa-solid fa-fire" aria-hidden="true"></i> Charcoal</span></label>
+                <label><input type="radio" name="cooking" value="firewood"><span><i class="fa-solid fa-tree" aria-hidden="true"></i> Firewood</span></label>
+                <label><input type="radio" name="cooking" value="gas"><span><i class="fa-solid fa-fire-burner" aria-hidden="true"></i> Gas</span></label>
+                <label><input type="radio" name="cooking" value="electric"><span><i class="fa-solid fa-plug" aria-hidden="true"></i> Electric</span></label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="label" id="travelLabel"><span class="q-num">4</span> How do you usually get around?</span>
+              <div class="cf-choice" role="radiogroup" aria-labelledby="travelLabel">
+                <label><input type="radio" name="travel" value="walk"><span><i class="fa-solid fa-person-walking" aria-hidden="true"></i> Walk / cycle</span></label>
+                <label><input type="radio" name="travel" value="minibus"><span><i class="fa-solid fa-bus" aria-hidden="true"></i> Minibus / bus</span></label>
+                <label><input type="radio" name="travel" value="car"><span><i class="fa-solid fa-car-side" aria-hidden="true"></i> Own car</span></label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="label" id="wasteLabel"><span class="q-num">5</span> What happens to your rubbish?</span>
+              <div class="cf-choice" role="radiogroup" aria-labelledby="wasteLabel">
+                <label><input type="radio" name="waste" value="collected"><span><i class="fa-solid fa-truck" aria-hidden="true"></i> Collected</span></label>
+                <label><input type="radio" name="waste" value="burned"><span><i class="fa-solid fa-fire" aria-hidden="true"></i> Burned</span></label>
+                <label><input type="radio" name="waste" value="recycled"><span><i class="fa-solid fa-recycle" aria-hidden="true"></i> Recycled</span></label>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- ============ RESULT ============ -->
+        <aside class="calc-results" aria-labelledby="resultsTitle">
+          <!-- shown until all 5 questions are answered -->
+          <div class="cf-waiting" id="cfWaiting" aria-live="polite">
+            <span class="cf-waiting-ico" aria-hidden="true"><i class="fa-solid fa-clipboard-question"></i></span>
+            <h2>Answer all 5 questions</h2>
+            <p>Your result appears as soon as every question is answered, so the calculation is accurate.</p>
+            <div class="cf-progress"><span class="cf-progress-fill" id="cfProgressFill"></span></div>
+            <p class="cf-progress-text"><strong id="cfAnswered">0</strong> of 5 answered</p>
+            <p class="cf-missing" id="cfMissing"></p>
+          </div>
+
+          <div class="cf-result" id="cfResult" hidden>
+          <div class="result-hero">
+            <h2 id="resultsTitle" class="result-label">Your footprint per year</h2>
+            <p class="result-total" aria-live="polite"><span id="totalTonnes">0.0</span> <small>tonnes CO₂</small></p>
+            <span class="chip" id="ratingChip">-</span>
+            <p class="result-sub"><i class="fa-solid fa-tree" aria-hidden="true"></i> About <strong id="treesNeeded">0</strong> trees are needed to absorb this each year.</p>
+          </div>
+
+          <div class="result-block">
+            <h3><i class="fa-solid fa-users" aria-hidden="true"></i> How you compare</h3>
+            <ul class="bar-list compare" id="compare" aria-label="Your footprint compared with averages, in tonnes per person per year"></ul>
+          </div>
+
+          <div class="result-block">
+            <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> How to lower it</h3>
+            <p class="cf-biggest" id="biggest"></p>
+            <ul class="tip-list" id="carbonTips"></ul>
+          </div>
+
+          <div class="btn-group result-actions">
+            <button type="button" class="btn btn-green" id="saveCalc"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save result</button>
+            <button type="button" class="btn btn-soft" id="shareCalc"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button>
+          </div>
+          <div class="cf-again">
+            <button type="button" class="btn-link" id="resetCalc"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Start again</button>
+          </div>
+          </div>
+        </aside>
+      </div>
+
+      <p class="cf-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> This is a simple estimate for learning, not an exact measurement. Home electricity, cooking and rubbish are shared between the people in your home; travel is yours alone, and food uses an average Zambian diet.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading"><i class="fa-solid fa-leaf" aria-hidden="true"></i> EcoLink Zambia</p>
+        <p>Environmental Action, Community Impact &amp; Sustainability Platform.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="impact.html">Impact Dashboard</a>
+        <a href="carbon.html">Carbon Calculator</a>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <a href="../index.html#daily">Daily Tip</a>
+        <a href="../index.html#opportunities">Green Opportunities</a>
+      </div>
+      <div>
+        <p class="footer-heading">Get Involved</p>
+        <a href="report.html">Report a Problem</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© <span id="year">2026</span> EcoLink Zambia — by Jetty Kalala</p>
+  </footer>
+</body>
+</html>

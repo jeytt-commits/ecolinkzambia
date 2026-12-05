@@ -1,0 +1,355 @@
+/* =========================================================
+   HOME PAGE: layout and decoration
+   Loaded only on index.html, after style.css.
+   Uses the colour variables from style.css.
+   ========================================================= */
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  padding: 5rem 0 9rem;
+  background:
+    linear-gradient(115deg, rgba(8, 40, 26, 0.95) 0%, rgba(27, 67, 50, 0.9) 45%, rgba(45, 106, 79, 0.75) 100%),
+    url('../images/hero.avif') center / cover no-repeat,
+    #1b4332;
+}
+/* soft glowing circles for depth */
+.home-hero::before,
+.home-hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.home-hero::before {
+  width: 560px; height: 560px;
+  right: -180px; top: -200px;
+  background: radial-gradient(circle, rgba(149, 213, 178, 0.28), transparent 70%);
+}
+.home-hero::after {
+  width: 380px; height: 380px;
+  left: -140px; bottom: -120px;
+  background: radial-gradient(circle, rgba(64, 145, 108, 0.35), transparent 70%);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.hero-copy { max-width: 720px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 0.95rem;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.4rem;
+  backdrop-filter: blur(6px);
+}
+.hero-badge .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #95d5b2;
+  box-shadow: 0 0 0 4px rgba(149, 213, 178, 0.25);
+}
+
+.home-hero h1 {
+  font-size: clamp(2.3rem, 5.5vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.home-hero h1 .hl { color: #95d5b2; }
+.hero-tagline {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #b7e4c7;
+  margin-bottom: 1.1rem;
+}
+.hero-lead { font-size: 1.12rem; opacity: 0.92; max-width: 560px; margin-bottom: 2rem; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; }
+.hero-actions .btn { padding: 0.95rem 1.7rem; }
+
+.hero-trust {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+.hero-trust li::before { content: '✓'; color: #95d5b2; font-weight: 800; margin-right: 0.45rem; }
+
+/* ---------- Province board (own section, below the stats) ---------- */
+.board-section { padding: 3rem 0 0; }
+.board-card {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: 22px;
+  padding: 1.5rem 1.5rem 1.1rem;
+  box-shadow: 0 20px 50px rgba(27, 67, 50, 0.13);
+  border: 1px solid var(--border);
+}
+.board-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.8rem; }
+.board-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-light); }
+.board-kicker i { margin-right: 0.25rem; }
+.board-title { font-size: 1.08rem; color: var(--green-dark); margin-top: 0.2rem; line-height: 1.3; }
+.board-seg { flex-shrink: 0; display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+.board-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.35rem 0.6rem;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.board-seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.board-sub { font-size: 0.78rem; color: var(--text-muted); margin: 0.6rem 0 0.9rem; }
+
+.board-list { list-style: none; display: grid; gap: 0.45rem; }
+.board-row {
+  display: grid;
+  grid-template-columns: 28px 112px 1fr 34px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.board-row:hover { background: var(--bg); }
+.board-row.is-first { background: linear-gradient(90deg, rgba(212, 160, 23, 0.14), transparent 80%); }
+.board-rank {
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--border);
+  color: var(--text-muted);
+}
+.board-rank.r1 { background: #d4a017; color: #fff; font-size: 0.7rem; }
+.board-rank.r2 { background: #8a99a8; color: #fff; }
+.board-rank.r3 { background: #b87333; color: #fff; }
+.board-name { line-height: 1.2; min-width: 0; }
+.board-name strong { display: block; font-size: 0.86rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board-name small { font-size: 0.7rem; color: var(--text-muted); }
+.board-track { height: 10px; background: var(--border); border-radius: 0 6px 6px 0; overflow: hidden; }
+.board-bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(90deg, #2d6a4f, #52b788);
+  transform-origin: left center;
+  animation: boardGrow 0.9s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+@keyframes boardGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.board-row.is-first .board-bar { background: linear-gradient(90deg, #1b4332, #40916c); }
+.board-val { text-align: right; font-weight: 800; font-size: 0.92rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.board-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.board-foot a { font-weight: 700; color: var(--green); }
+.board-foot a:hover { text-decoration: underline; }
+.board-foot a i { margin-left: 0.2rem; transition: transform 0.2s; }
+.board-foot a:hover i { transform: translateX(3px); }
+
+/* full-width, larger province board (same width as the stats strip) */
+@media (min-width: 681px) {
+  .board-card { max-width: none; padding: 2rem 2.2rem 1.4rem; }
+  .board-head { align-items: center; }
+  .board-kicker { font-size: 0.8rem; }
+  .board-title { font-size: 1.5rem; }
+  .board-sub { font-size: 0.92rem; margin: 0.5rem 0 1.3rem; }
+  .board-seg button { font-size: 0.85rem; padding: 0.5rem 1rem; }
+  .board-list { gap: 0.7rem; }
+  .board-row { grid-template-columns: 44px 200px 1fr 60px; gap: 1.2rem; padding: 0.85rem 1rem; }
+  .board-rank { width: 40px; height: 40px; font-size: 1rem; }
+  .board-rank.r1 { font-size: 0.95rem; }
+  .board-name strong { font-size: 1.08rem; }
+  .board-name small { font-size: 0.82rem; }
+  .board-track { height: 16px; border-radius: 0 8px 8px 0; }
+  .board-bar { border-radius: 0 8px 8px 0; }
+  .board-val { font-size: 1.3rem; }
+  .board-foot { font-size: 0.88rem; margin-top: 1.2rem; padding-top: 1rem; }
+}
+/* curved bottom edge of the hero */
+.hero-wave {
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 100%; height: 90px;
+  display: block;
+  z-index: 1;
+}
+.hero-wave path { fill: var(--bg); }
+
+/* =========================================================
+   STATS BAND (overlaps the hero)
+   ========================================================= */
+.stats-band { position: relative; z-index: 3; margin-top: -5rem; }
+.stats-panel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.8rem 1rem;
+  box-shadow: 0 20px 50px rgba(27, 67, 50, 0.13);
+}
+.stat { text-align: center; padding: 0.4rem 1rem; border-right: 1px solid var(--border); }
+.stat:last-child { border-right: 0; }
+.stat-icon { display: block; font-size: 1.5rem; margin-bottom: 0.25rem; }
+.stat .stat-value { font-size: 2.1rem; font-weight: 800; line-height: 1.2; color: var(--green-dark); }
+.stat .stat-label { font-size: 0.86rem; color: var(--text-muted); }
+.stats-note { text-align: center; font-size: 0.8rem; font-style: italic; color: var(--text-muted); margin-top: 0.9rem; }
+
+/* =========================================================
+   HOW IT WORKS
+   ========================================================= */
+.steps { list-style: none; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+/* dashed line connecting the steps */
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 34px; left: 12%; right: 12%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 16px);
+}
+.step { position: relative; text-align: center; }
+.step-icon {
+  position: relative;
+  width: 68px; height: 68px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  background: var(--card-bg);
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.step-num {
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.step h3 { color: var(--green-dark); font-size: 1.15rem; margin-bottom: 0.35rem; }
+.step p { color: var(--text-muted); font-size: 0.92rem; max-width: 240px; margin: 0 auto; }
+
+/* =========================================================
+   SDG STRIP
+   ========================================================= */
+.sdg-strip { padding: 3.5rem 0; text-align: center; }
+.sdg-strip h2 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+.sdg-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.sdg-logos a { display: block; border-radius: 12px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.sdg-logos a:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.sdg-logos img { width: 88px; height: 88px; }
+
+/* =========================================================
+   ECO TIP
+   ========================================================= */
+.engage-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.6rem; align-items: stretch; }
+.engage-single { grid-template-columns: 1fr; max-width: 720px; margin: 0 auto; }
+
+.tip-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  border-radius: 22px;
+  padding: 2rem;
+  background: linear-gradient(150deg, #2d6a4f, #1b4332);
+}
+.tip-card::after {
+  content: '';
+  position: absolute;
+  right: -60px; bottom: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+}
+.tip-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #b7e4c7; }
+.tip-icon { font-size: 2.8rem; margin: 1rem 0 0.6rem; }
+.tip-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.tip-card p { opacity: 0.92; flex: 1; }
+.tip-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; position: relative; z-index: 1; font-size: 0.8rem; opacity: 0.85; }
+.tip-foot .btn { padding: 0.55rem 1rem; font-size: 0.85rem; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 980px) {
+  .steps { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
+  .steps::before { display: none; }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .engage-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .section { padding: 4rem 0; }
+  .home-hero { padding: 3.5rem 0 7.5rem; }
+  .board-card { padding: 1.2rem 1rem 1rem; }
+  .board-head { flex-direction: column; }
+  .board-row { grid-template-columns: 26px 96px 1fr 30px; gap: 0.5rem; }
+  .hero-actions .btn { width: 100%; text-align: center; }
+  .stats-panel { grid-template-columns: repeat(2, 1fr); row-gap: 1.4rem; }
+  .stat:nth-child(2) { border-right: 0; }
+  .steps,
+  .card-grid { grid-template-columns: 1fr; }
+  .cta-banner { padding: 2.6rem 1.3rem; border-radius: 20px; }
+  .panel { padding: 1.3rem; }
+}
+
+/* =========================================================
+   ICONS (Font Awesome)
+   ========================================================= */
+.stat-icon { color: var(--green-light); font-size: 1.4rem; margin-bottom: 0.4rem; }
+.step-icon i { color: var(--green); font-size: 1.5rem; }
+.icon-tile { color: var(--green); }
+.icon-tile i { font-size: 1.35rem; }
+.tip-icon i { font-size: 2.4rem; color: #b7e4c7; }
+.hero-actions .btn i, .cta-banner .btn i { font-size: 0.95em; }

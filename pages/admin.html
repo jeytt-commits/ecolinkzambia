@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | EcoLink Zambia</title>
+  <meta name="description" content="EcoLink Zambia admin panel (demo): enter province figures and review submitted reports.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1b4332">
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../vendor/leaflet/leaflet.js" defer></script>
+  <script src="../js/eco-leaflet.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</head>
+<body data-no-live>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><img src="../images/logo.svg" class="logo-icon" alt="" width="34" height="34"> EcoLink <span class="zambia">Zambia</span></a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="report.html">Report</a>
+        <a href="impact.html">Impact</a>
+        <a href="carbon.html">Carbon</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">&rsaquo;</span><span aria-current="page">Admin</span></nav>
+      <h1><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Admin Panel</h1>
+      <p>Add the figures the public sees and review the problems people report.</p>
+    </section>
+
+    <div class="page-content">
+      <!-- ============ LOGIN ============ -->
+      <section class="adm-login" id="admLogin" aria-labelledby="loginTitle">
+        <span class="adm-login-ico" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+        <h2 id="loginTitle">Admin sign in</h2>
+        <p class="text-muted">Only the EcoLink admin can open this page.</p>
+        <form id="loginForm" novalidate>
+          <label for="admPass" class="visually-hidden">Password</label>
+          <div class="adm-pass">
+            <i class="fa-solid fa-key" aria-hidden="true"></i>
+            <input type="password" id="admPass" name="password" placeholder="Enter admin password" autocomplete="current-password" required>
+          </div>
+          <p class="adm-error" id="loginError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-green"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign in</button>
+        </form>
+      </section>
+
+      <!-- ============ DASHBOARD (after sign in) ============ -->
+      <div class="adm" id="admPanel" hidden>
+        <div class="adm-bar">
+          <div>
+            <h2><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Welcome, Admin</h2>
+            <p class="text-muted" id="admUpdated">Figures have not been entered yet.</p>
+          </div>
+          <div class="adm-bar-actions">
+            <a class="btn btn-soft btn-sm" href="../index.html" target="_blank" rel="noopener"><i class="fa-solid fa-house" aria-hidden="true"></i> View home</a>
+            <a class="btn btn-soft btn-sm" href="impact.html" target="_blank" rel="noopener"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> View Impact</a>
+            <button type="button" class="btn btn-outline-green btn-sm" id="logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button>
+          </div>
+        </div>
+
+        <div class="adm-cards">
+          <div class="adm-card"><span class="adm-card-ico"><i class="fa-solid fa-inbox" aria-hidden="true"></i></span><div><b id="sumReports">0</b><span>Reports received</span></div></div>
+          <div class="adm-card adm-card-warn"><span class="adm-card-ico"><i class="fa-solid fa-bell" aria-hidden="true"></i></span><div><b id="sumNew">0</b><span>New, not yet checked</span></div></div>
+          <div class="adm-card"><span class="adm-card-ico"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></span><div><b id="sumPinned">0</b><span>Reports with a map pin</span></div></div>
+          <div class="adm-card"><span class="adm-card-ico"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><div><b id="sumResolved">0</b><span>Resolved</span></div></div>
+        </div>
+
+        <!-- Reports -->
+        <section class="adm-section" aria-labelledby="repTitle">
+          <div class="adm-section-head">
+            <div>
+              <h2 id="repTitle"><i class="fa-solid fa-flag" aria-hidden="true"></i> Submitted reports</h2>
+              <p class="text-muted">Every report sent from the Report page. Click a pin or a report to see it on the map.</p>
+            </div>
+            <label class="adm-filter"><span class="visually-hidden">Show</span>
+              <select id="statusFilter">
+                <option value="">All reports</option>
+                <option value="New">New</option>
+                <option value="In progress">In progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </label>
+          </div>
+          <div class="adm-reports">
+            <div class="adm-map-wrap">
+              <div class="adm-map" id="admMap" role="region" aria-label="Map of reported problems"></div>
+              <p class="map-offline" id="admMapOffline" hidden><i class="fa-solid fa-wifi" aria-hidden="true"></i> The map needs an internet connection.</p>
+              <div class="adm-map-legend" aria-hidden="true">
+                <span><i class="dot sev-High"></i> High</span><span><i class="dot sev-Medium"></i> Medium</span><span><i class="dot sev-Low"></i> Low</span>
+              </div>
+            </div>
+            <div class="adm-list" id="admList" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Province figures -->
+        <section class="adm-section" aria-labelledby="provTitle">
+          <div class="adm-section-head">
+            <div>
+              <h2 id="provTitle"><i class="fa-solid fa-table-cells" aria-hidden="true"></i> Province figures</h2>
+              <p class="text-muted">These numbers feed the home page board, the Impact map and the province ranking. Reports sent through the site are added on top.</p>
+            </div>
+          </div>
+          <form id="figuresForm" novalidate>
+            <div class="table-wrap adm-table-wrap">
+              <table class="adm-table">
+                <caption class="visually-hidden">Figures for each province</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Province</th>
+                    <th scope="col"><i class="fa-solid fa-flag" aria-hidden="true"></i> Problem reports</th>
+                    <th scope="col"><i class="fa-solid fa-recycle" aria-hidden="true"></i> Recycling (%)</th>
+                    <th scope="col"><i class="fa-solid fa-broom" aria-hidden="true"></i> Clean-ups</th>
+                    <th scope="col"><i class="fa-solid fa-tree" aria-hidden="true"></i> Trees planted</th>
+                  </tr>
+                </thead>
+                <tbody id="figuresBody"></tbody>
+              </table>
+            </div>
+
+            <h3 class="adm-sub"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Site totals (home page and Impact page counters)</h3>
+            <div class="adm-totals">
+              <label>People engaged<input type="number" name="t-people" min="0" step="1" inputmode="numeric"></label>
+              <label>Waste targeted (kg)<input type="number" name="t-waste" min="0" step="1" inputmode="numeric"></label>
+              <label>Trees targeted<input type="number" name="t-trees" min="0" step="1" inputmode="numeric"></label>
+              <label>Environmental activities<input type="number" name="t-activities" min="0" step="1" inputmode="numeric"></label>
+            </div>
+
+            <div class="adm-form-actions">
+              <button type="submit" class="btn btn-green"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save and publish</button>
+              <button type="button" class="btn btn-soft" id="loadDemo"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Load demo data</button>
+              <button type="button" class="btn-link adm-reset" id="resetZero"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset all to 0</button>
+            </div>
+            <p class="adm-tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Tip for the presentation: open the home page or Impact page in another tab. It refreshes by itself when you save here.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading"><i class="fa-solid fa-leaf" aria-hidden="true"></i> EcoLink Zambia</p>
+        <p>Environmental Action, Community Impact &amp; Sustainability Platform.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Quick Links</p>
+        <a href="about.html">About</a>
+        <a href="goals.html">Goals</a>
+        <a href="impact.html">Impact Dashboard</a>
+        <a href="carbon.html">Carbon Calculator</a>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <a href="../index.html#daily">Daily Tip</a>
+        <a href="../index.html#opportunities">Green Opportunities</a>
+      </div>
+      <div>
+        <p class="footer-heading">Get Involved</p>
+        <a href="report.html">Report a Problem</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© <span id="year">2026</span> EcoLink Zambia — by Jetty Kalala</p>
+  </footer>
+</body>
+</html>
